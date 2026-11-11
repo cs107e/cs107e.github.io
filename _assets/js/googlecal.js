@@ -106,18 +106,35 @@ function showMessage(text) {
     $('#upcoming ul').html(`<div class="what align-self-center"> ${text} </div></li>`);
 }
 
+function eventsWithinNdays(events, ndays) {
+    // find earliest event and filter to other events within ndays of that one
+  if (!events.length) return [];
+
+  const startTime = (event) =>
+    new Date(event.start.dateTime ?? event.start.date).getTime();
+
+  const earliest = Math.min(...events.map(startTime));
+  const cutoff = earliest + ndays * 24*60*60*1000;
+
+  return events.filter((event) => {
+    const start = startTime(event);
+    return start >= earliest && start < cutoff;
+  });
+}
+
+
 $().ready(function() {
     let today = new Date(Date.now());
     today.setHours(0); // include all events from today (even if already past)
-    // read events from today through next week
-    const ndays = 7;
+    // grab events from today through next month
+    const ndays = 30;
     const dayms = 1000*60*60*24; // convert to ms
-    const span = '&timeMin=' + today.toISOString() + '&timeMax=' + new Date(today.getTime() + ndays*dayms).toISOString();
-    const options = '&singleEvents=true&orderBy=startTime&sortorder=ascending';
+    const span = '&timeMin=' + today.toISOString() ; //+ '&timeMax=' + new Date(today.getTime() + ndays*dayms).toISOString();
+    const options = '&singleEvents=true&orderBy=startTime&sortorder=ascending'+ span;
     const id = 'h15bjedfkcdpfa17tdf5d0l2j8@group.calendar.google.com';
     const key = 'AIzaSyAmZ67lIMBZYHCsm4zCh0GUcO7CB0dxctk';
-    const requestURL = `https://www.googleapis.com/calendar/v3/calendars/${id}/events?key=${key}${options}${span}`;
-
+    const requestURL = `https://www.googleapis.com/calendar/v3/calendars/${id}/events?key=${key}${options}`;
+    console.log(requestURL);
     //const canvas = 'https://canvas.stanford.edu/feeds/calendars/user_dxK91vZkYAnDP6V6jvO2eqXPPo3K9AbHAIFuWKX6.ics';
     //readICS(canvas);
 
@@ -125,12 +142,14 @@ $().ready(function() {
     $.when($.getJSON(requestURL)).done(function(data) {
         // event w/ private visibility will not have summary, skip it
         // filter out events with no dateTime (e.g. all-day events, which only have date)
-        let events = data.items.filter(e => e.summary && e.start.dateTime && e.end.dateTime);
+         let events = data.items.filter(e => e.summary && e.start.dateTime && e.end.dateTime)
         // cheezy (string sort) but 'works' as format is YYYY-MM-DD-HH-MM-SS
         events.sort((a, b) => a.start.dateTime.localeCompare(b.start.dateTime));
-        if (events.length == 0)
+        const filteredEvents = eventsWithinNdays(events, 8); // next 8 days
+
+        if (filteredEvents.length == 0)
             showMessage('None');
         else
-            $('#upcoming ul').html(createHTML(events));
+            $('#upcoming ul').html(createHTML(filteredEvents));
     });
 });

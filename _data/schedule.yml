@@ -2,8 +2,8 @@
 weeks:
     # start is date of first lecture (a Monday)
     # assign0_duedate is second week Tuesday 5pm (assume weekly repeat for assign1-7)
-  - start_date: "2026-03-30 9:00 AM"
-    assign0_duedate: "2026-04-07 5:00 PM"
+  - start_date: "2027-01-4 9:00 AM"
+    assign0_duedate: "2027-01-11 5:00 PM"
     mon: /lectures/Intro/
     lab: /labs/lab0/
     assign: /assignments/assign0/
@@ -19,22 +19,22 @@ weeks:
     assign: /assignments/assign2/
     fri: /lectures/Serial/
   -
-    mon: /lectures/Linking/
+    mon: MLK day
     lab: /labs/lab3/
     assign: /assignments/assign3/
-    fri: /lectures/Memory/
+    fri: /lectures/Linking/
   -
-    mon: /lectures/C_Mastery/
+    mon: /lectures/Memory/
     lab: /labs/lab4/
     assign: /assignments/assign4/
-    fri: /lectures/Keyboard/
+    fri: /lectures/C_Mastery/
   -
-    mon: /lectures/Sensors/
+    mon: /lectures/Keyboard/
     lab: /labs/lab5/
     assign: /assignments/assign5/ 
     fri: /lectures/Framebuffer/
   -
-    mon: /lectures/Output/
+    mon: Presidents Day
     lab: /labs/lab6/
     assign: /assignments/assign6/
     fri: /lectures/Interrupts1/
@@ -44,15 +44,15 @@ weeks:
     assign: /assignments/assign7/
     fri: /lectures/Project/
   -
-    mon: Memorial Day
+    mon: /lectures/Sensors/
     lab: /labs/projectlab1/
     assign: /project/
-    fri: /lectures/Wrap/
+    fri: /lectures/Output/
   -
-    mon: No lecture (work on projects)
+    mon: TBA
     lab: /labs/projectlab2/
-    fri: No lecture
+    fri: Wrap
   -
-    project_demo: "2026-06-10 9:00 AM"
-    project_due: "2026-06-10 11:59 PM"
+    project_demo: "2027-03-19 3:30 PM"
+    project_due: "2027-03-19 11:59 PM"
   -

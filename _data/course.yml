@@ -1,7 +1,7 @@
 # Top-level information about course
 id: CS107e
 title: Computer Systems From the Ground Up
-quarter: Spring 2026
+quarter: Winter 2027
 staff:
   - name: Aditri Patil
     img: /_assets/img/aditri.jpg
@@ -20,6 +20,6 @@ staff:
   - name: Nifemi Ibrahim
     img: /_assets/img/nifemi.jpg
 
-lecture_schedule: Mon and Fri 10:30am - 12pm, Gates B12
-lab_schedule: Tue and Wed 6:30-8:30pm
-forum: https://edstem.org/us/courses/97127/discussion/
+lecture_schedule: Mon and Fri 12:30pm - 2pm, Lathrop 299
+lab_schedule: Tue and Wed 6:30-8:30pm (tentative)
+forum: https://edstem.org/us/courses/XXXXX/discussion/

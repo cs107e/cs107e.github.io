@@ -86,7 +86,7 @@ Enrollment is limited to 40 students. We use a lightweight questionnaire to sele
 #### Schedule for __Winter and Spring Quarter 2027__
 - Lectures meet __Monday and Friday 12:30-2pm__. We use lecture time to cover highly relevant content. Lectures are __not recorded__ and __lecture attendance is expected__. Consistent attendance and active participation are highly correlated with student success and we want you to have this optimal experience! ([An ode to "did I miss anything"?](https://web.stanford.edu/~zelenski/didimissanything.html))
 - Labs meet on __Tuesday or Wednesday evening__. You must attend one of the two times; __lab participation is mandatory__. During lab, you will work on guided exercises in small groups with the support of the course staff. Lab is also an opportunity to build community with your peers, get to know the course staff, and have fun!
-- The final project demos are the __last day__ of final exam week (Friday in winter quarter, Wednesday in spring). Participation in the __project demo session is mandatory__.
+- The final project demos are in our final exam slot as assigned by the [registrar schedule](https://studentservices.stanford.edu/my-academics/evaluations-exams-grades/final-exam-schedule). The slot is 3:30-6:30pm on the __last day__ of final exam week (Friday in winter quarter, Wednesday in spring). Participation in the __project demo session is mandatory__.
 
 If your schedule doesn’t permit you to consistently attend lecture or lab or you have a conflict with the project demos, this is not the course/quarter for you. Consider enrolling in CS107 or waiting to take CS107E in a future quarter.
 
