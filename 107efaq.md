@@ -96,5 +96,9 @@ CS107E does not have a virtual option as the course is designed around in-person
 ## What are the course prerequisites for CS107/CS107E?
 CS107 and CS107E require successful completion of CS106B (or equivalent) and eagerness to advance to the next level. You should be an accomplished programmer who has practical C/C++ skills using recursion, dynamic data structures (pointers, linked lists, trees), data abstraction, classic data structures (lists, stacks, queues, sets, maps), and standard algorithms (searching, sorting, hashing). You should have an appreciation of the intrinsic value of good engineering and design and you will be expected to produce well-decomposed, readable code. If you have not completed our CS106B but have comparable experience (e.g. comfortable with classic "CS2" concepts, strong C/C++ coding, good design skills) you'll probably be okay to move on without it, but if you feel on the fence about your readiness, our strong recommendation is to first pursue CS106B – we love this course! It is fun, well-taught, and produces thoughtful and accomplished apprentice programmers. You will exit CS106B well-prepared to go on to a satisfying and successful experience in CS107(E).
 
+<a name="genai"></a>
+## What is the course policy on use of generative AI?
+You may confer with AI tools as a tutor and learning partner, but when it comes to the tasks of writing, testing, and debugging your code, this is to be your own effort without collaboration with an AI. Doing the work to design and build your own complete system is a central part of the learning.  This work can be challenging and effortful, and we expect you to need help along the way. Working through difficulties with support from staff and permitted resources is part of the experience. Leaning on an AI to get you there is not.
+
 ## Still have questions?
 If your question is not answered here, email us at `cs107e@cs.stanford.edu` and we can help you out!
