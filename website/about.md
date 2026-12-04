@@ -55,9 +55,5 @@ We owe gratitude to __David Welch__, the person most
 responsible for figuring out how to write bare metal programs on the Raspberry
 Pi. If it weren't for the [pioneering work of David](https://github.com/dwelch67/raspberrypi), we would not be offering this course.
 
-After a wonderful 8-year run on our beloved Raspberry Pi, the end of life of the A+ model necessitated a change in direction. In 2024 we transitioned the course to __RISC-V__, exciting times! Our chosen SBC is the spunky pink __Mango Pi MQ-Pro__ built on the __AllWinner D1__ SOC; many props to MangoPi and AllWinner for their fine engineering work. Big shoutout to __Aditri__, __Anna__, __Ben__, __Calvin__, __Didi__, __Frances__, __Ishita__, __Kenny__,  __Liana__, and __Yifan__ for their very helpful contributions in the transition. In summer 2025, our Curis intern team of __Daniel__, __Elias__, and __Joe__ did fabulous work extending and improving our resources. We look forward to a long and fruitful partnership with our beloved MangoPi!
-
-{% comment %}
-Our course materials have evolved to a fairly solid and stable state. We would be delighted for others to adopt from our work. Contact us at `cs107e@cs.stanford.edu` for more information and access to our private-facing material.
-{% endcomment %}
+After a wonderful 8-year run on our beloved Raspberry Pi, the end of life of the A+ model necessitated a change in direction. In 2024 we transitioned the course to __RISC-V__, exciting times! Our chosen SBC is the spunky pink __Mango Pi MQ-Pro__ built on the __AllWinner D1__ SOC; many props to MangoPi and AllWinner for their fine engineering work. The transition was a collaborative team effort with __Aditri__, __Anna__, __Ben__, __Calvin__, __Didi__, __Frances__, __Ishita__, __Kenny__,  __Liana__, and __Yifan__. In summer 2025, our Curis intern team of __Daniel__, __Elias__, and __Joe__ did fabulous work extending and improving our resources. The students rave about the legendary support from our wonderful staff: __Aditri__, __Ashley__, __Daniel__, __Eli__, and __Nifemi__. We look forward to a long and fruitful partnership with our beloved MangoPi!
 

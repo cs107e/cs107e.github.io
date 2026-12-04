@@ -1,24 +1,16 @@
 ---
 layout: standalone
 title: "CS107E: Computer Systems from the Ground Up"
+hidden_from_search: true
 ---
 
 # Computer Systems from the Ground Up
 ---
 
 <style>
-.orange-bg {
-    background-color: #FFC87C;
-}
-
-.orange-bg li {
-    font-size: small;
-}
-
-.pink-bg {
-    background-color: #F1A6BD;
-}
-
+.orange-bg { background-color: #FFC87C; }
+.orange-bg li { font-size: small; }
+.pink-bg { background-color: #F1A6BD; }
 </style>
 
 <a name="enrollment"></a>
@@ -37,7 +29,7 @@ Enrollment timeline for __Winter Quarter 2027__:
     - We use the questionnaire to hear about your preparation, interest, and how the course fits with your plans. Stanford students are crazy awesome, we know all of you can succeed at whatever you put your mind to and would surely be wonderful students! Our tie-breaker is to identify students drawn to CS107E in specific and who are in a good position to get a lot out of the course. We know our course is a bit quirky :-)
     - Priority is given to freshmen and sophomores (i.e. those needing their first introduction to systems). We are open to all majors; the most common major of past students has been "Undeclared", followed by CS, EE, and MechE.
 - The questionnaire will be posted after the info session and open for about a week. After closing the form, we will review submissions, email decisions and confirm enrollment commitments.
-- Link to <a href="https://forms.gle/GKQqV7PZ7MkZ6euV8">questionnaire</A> (open Dec 3-12).
+- Link to <a href="https://forms.gle/z8tCyYL3trmfmK7f7">questionnaire</A> (open Dec 3-12).
 - Please __do not pre-enroll on Axess__, just submit the questionnaire and wait to hear back before enrolling. If you like, you can pre-enroll in a class (e.g. CS107) you are considering as an alternative if CS107E doesn’t work out for you. (Pro-tip: being pre-enrolled in CS107E lets us know that you haven't read this FAQ :-)
 
 For information about whether CS107E is right for you, please read below for answers to common questions.
@@ -98,7 +90,7 @@ CS107 and CS107E require successful completion of CS106B (or equivalent) and eag
 
 <a name="genai"></a>
 ## What is the course policy on use of generative AI?
-You may confer with AI tools as a tutor and learning partner, but when it comes to the tasks of writing, testing, and debugging your code, this is to be your own effort without collaboration with an AI. Doing the work to design and build your own complete system is a central part of the learning.  This work can be challenging and effortful, and we expect you to need help along the way. Working through difficulties with support from staff and permitted resources is part of the experience. Leaning on an AI to get you there is not.
+You may confer with AI tools as a tutor and learning partner, but when it comes to the tasks of writing, testing, and debugging your code, this should be your own effort without collaboration with an AI. Doing the work to design and build your own complete system is a central part of the learning. This work can be challenging and effortful, and you may need help along the way. Working through difficulties with support from staff and permitted resources is part of the experience. Leaning on an AI to get you there is not.
 
 ## Still have questions?
 If your question is not answered here, email us at `cs107e@cs.stanford.edu` and we can help you out!

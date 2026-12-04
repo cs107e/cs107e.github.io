@@ -48,5 +48,7 @@ liquid:
   strict_filters:     true
 lang:               en-US
 
-remote_theme: eecs485staff/primer-spec
+#remote_theme: eecs485staff/primer-spec
+#plugins:       jekyll-remote-theme
+
 plugins:        [jekyll-remote-theme,jekyll-optional-front-matter,jekyll-readme-index,jekyll-relative-links,jekyll-default-layout,jemoji]
