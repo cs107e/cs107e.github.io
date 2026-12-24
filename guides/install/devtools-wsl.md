@@ -10,15 +10,13 @@ $().ready(function() {
 });
 </script>
 
-These are the instructions for setting up a development environment using the Windows Subsystem for Linux (WSL). We peppered the installation instructions with <i class="icon-check-square-o"></i> __Check__ steps that confirm your progress through the steps. Use each to validate a step before moving on.  If you hit a snag, stop and reach out (forum, office hours) and we can help you out!
-
-You may need to restart your computer a few times throughout this process, so it’s a good idea to save all work before starting so you can restart when prompted.
+These are the instructions for installing the developer tools into your Windows Subsystem for Linux (WSL) environment. We peppered the installation instructions with <i class="icon-check-square-o"></i> __Check__ steps that confirm your progress. Use each to validate a step before moving on.  If you hit a snag, stop and reach out (forum, office hours) and we can help you out!
 
 ## Requirements
-> __Got WSL?__ By now you should already have installed WSL, if you don't, please first follow the [WSL installation guide](../wsl-setup) first and then come back here to install the developer tools.
+> __Got WSL?__ By now you should already have installed WSL. If you haven't, first follow the [WSL installation guide](../wsl-setup) and then come back here to install the developer tools.
 {: .callout-warning}
 
-__Note: all terminal commands below should be entered in the WSL terminal__!
+__Note: all terminal commands below should be entered in the WSL terminal__! To open one, launch Terminal from the Start menu and choose Ubuntu from the dropdown arrow next to the `+` tab (or type `wsl` in a PowerShell tab).
 
 Before starting, confirm that you are running an appropriate version of Ubuntu and WSL.
 
@@ -27,41 +25,44 @@ Before starting, confirm that you are running an appropriate version of Ubuntu a
 $ lsb_release -a
 No LSB modules are available.
 Distributor ID: Ubuntu
-Description:    Ubuntu 24.04 LTS
-Release:        24.04
-Codename:       noble
+Description:    Ubuntu 26.04.1 LTS
+Release:        26.04
+Codename:       resolute
 $ powershell.exe "wsl --list --verbose"
   NAME              STATE       VERSION
- *Ubuntu-24.04      Running     1
+ *Ubuntu-26.04      Running     1
 ```
 > __Be sure you have WSL version 1__
 > WSL version 2 is not compatible with the tools we use in this course.
 {: .callout-warning}
 
-## Install riscv-unknown-elf toolchain and prerequisites
+## Install riscv toolchain and prerequisites
 
 1. Install prerequisites and base toolchain.
-```console
-$ sudo apt install build-essential gcc-riscv64-unknown-elf
-```
+    ```console
+    $ sudo apt install -y build-essential gcc-riscv64-unknown-elf libarchive-tools libexpat1
+    ```
 
 1. Download archive of our custom debugger build and extract files into place.
-```console
-$ wget https://github.com/cs107e/homebrew-cs107e/raw/master/riscv64-gdb-wsl.tar.xz
-$ sudo tar -xvf riscv64-gdb-wsl.tar.xz -C /usr/local/bin
-$ rm riscv64-gdb-wsl.tar.xz  # remove archive, not needed
-```
+    ```console
+    $ wget https://github.com/cs107e/homebrew-cs107e/releases/download/wsl-tools/riscv64-gdb-wsl.tar.xz
+    $ sudo bsdtar -xvf riscv64-gdb-wsl.tar.xz -C /usr/local/bin   # bsdtar, GNU tar doesn't work under WSL1
+    $ rm riscv64-gdb-wsl.tar.xz  # remove archive, not needed
+    ```
+{% comment %}
+REMINDER TO SELF (Winter 2027, Ubuntu 26.04): GNU tar on 26.04 extracts files using the openat2 syscall, which WSL1 does not implement. Every file fails with "Cannot open: Function not implemented" (strace shows openat2 -> ENOSYS), anywhere in the filesystem, and sudo does not help. bsdtar (package libarchive-tools) uses plain openat and works fine, so we use it here for the gdb archive, which goes into /usr/local/bin. The xfel archive goes onto /mnt/c instead, so there we use Windows tar.exe. Do NOT switch the gdb step to tar.exe: it can't set Linux exec bits or root ownership, and Windows programs shouldn't write into the WSL1 Linux filesystem. Revisit if a future GNU tar falls back to openat on ENOSYS.
+{% endcomment %}
 
 {% include checkstep.html content="confirm compiler and debugger with simulator" %}
 ```console
 $ riscv64-unknown-elf-gcc --version
-riscv64-unknown-elf-gcc () 13.2.0
-Copyright (C) 2022 Free Software Foundation, Inc.
+riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
 ```
 
 ```console?prompt=(gdb),$
 $ riscv64-unknown-elf-gdb
-GNU gdb (GDB) 13.2
+GNU gdb (GDB) 18.1
 ... blah blah blah ...
 (gdb) target sim
 Connected to the simulator.
@@ -69,36 +70,43 @@ Connected to the simulator.
 ```
 ## Install xfel
 
-Next, we need to install xfel (<https://github.com/xboot/xfel>), which is the tool that we use to communicate with your Pi (i.e., send code and other nifty tricks).
+Next, we need to install xfel (<https://github.com/xboot/xfel>), which is the tool that we use to communicate with your Pi. This tool must be installed into the Windows filesystem. Follow the steps below exactly.
 
-1. Change to the proper directory, download the xfel archive, and unpack it. Replace `[YOUR-WINDOWS-USERNAME]` with the name of your __Windows__ login account (this is NOT the same as your ubuntu username!)
-    ```console 
-    $ cd /mnt/c/Users/[YOUR-WINDOWS-USERNAME]   # Windows username NOT ubuntu username
-    $ wget https://github.com/cs107e/homebrew-cs107e/raw/master/xfelWin32.tar.gz
-    $ sudo tar -xvf xfelWin32.tar.gz      # sudo to permit update file modtime
-    $ rm xfelWin32.tar.gz                 # done with archive, remove
-    ```
-2. Run the "zadig-2.8.exe" to install the USB device driver. When application launches, it will pop up an alert that asks you to confirm it can make changes to your drivers, be sure to click "yes".
+1. Set the variable `WINHOME` to the path of your __Windows__ home folder (this is NOT the same as your Ubuntu home directory!). The command below asks Windows for the location, so there is nothing to edit; copy and paste it exactly. Use `echo` to confirm it printed the path of your Windows home folder.
     ```console
-    $ powershell.exe "./xfel/zadig-2.8.exe"  # install driver for usb
+    $ WINHOME=$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')")
+    $ echo $WINHOME
+    /mnt/c/Users/[your-windows-name]
     ```
 
-3. In the Zadig window that looks like screenshot below:
-    - choose `Create New Device` from the `Device` menu
-    - enter `Mango Pi` as the description text (may need to click the `Edit` checkbox first)
-    - enter `1F3A` `EFE8` for the USB ID
-    - choose `libusbK` from the popup next to the green arrow
-    - click the large button that says `Install Driver` or 'Reinstall Driver'.
-    The progress meter comes up and reports "Installing Driver..." as it works. Wait to comfirm the installation successfully completes and close zadig.
-
-    ![zadig.exe popup](../images/zadig.png){: .w-90}
-
-4. Now we will create a symbolic link for the xfel executable. This allows us to keep the executable in the Windows file system while still being able to call it from WSL (this arrangement is needed to avoid a painfully long antivirus scan by Windows Defender on every invocation of xfel).
+1. Change to your Windows home folder, download the xfel archive, and unpack it.
     ```console
-    $ sudo ln -sf /mnt/c/Users/[YOUR-WINDOWS-USERNAME]/xfel/xfel /usr/local/bin
+    $ cd "$WINHOME"
+    $ wget https://github.com/cs107e/homebrew-cs107e/releases/download/wsl-tools/xfelWin32.tar.gz
+    $ tar.exe -xvf xfelWin32.tar.gz     # use Windows tar to unpack
+    $ rm xfelWin32.tar.gz               # done with archive, remove
+    ```
+1. Run the "zadig-2.9.exe" to install the USB device driver.
+    ```console
+    $ cd "$WINHOME/xfel"
+    $ powershell.exe "./zadig-2.9.exe"  # open zadig application
+    ```
+    When zadig launches, it will pop up an alert to ask for permission to make changes to your drivers, be sure to click "yes".
+
+1. In the Zadig window:
+    - choose `Load Preset Device` from the `Device` menu, select the file `mangopi.cfg`, and click `Open`
+    - confirm the window now matches the screenshot below: description `Mango Pi`, USB ID `1F3A` `EFE8`, and `libusbK` selected next to the green arrow
+    - click the large button that says `Install Driver` or `Reinstall Driver`.
+    The progress meter comes up for "Installing Driver...". Wait to confirm the installation successfully completes and then close zadig.
+
+    ![zadig.exe popup](../images/zadig.png){: .w-75}
+
+1. Now we will create a symbolic link for the xfel executable. This allows us to keep the executable in the Windows file system while still being able to call it from WSL (this arrangement is needed to avoid a painfully long antivirus scan by Windows Defender on every invocation of xfel).
+    ```console
+    $ sudo ln -sf "$WINHOME/xfel/xfel" /usr/local/bin
     ```
 
-    If this worked, xfel will be findable on your wsl path:
+    xfel should now be findable on your wsl path:
     ```console
     $ which xfel          # find xfel command and report its path
     /usr/local/bin/xfel

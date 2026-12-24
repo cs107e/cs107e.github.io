@@ -7,7 +7,7 @@ The installation guide assumes basic knowledge of the UNIX command line (opening
 prepared for CS107 students.
 
 ## Overview
-You must configure your laptop with an environment suitable for developing programs to run on the Mango Pi. These development tools are unix-based. Mac OS and Linux natively support an appropriate environment, on Windows you will enable WSL (Windows Subsystem for Linux) and work in an Ubuntu instance running on top of Windows OS. If you're running Windows, make sure you've already done that with the [WSL setup guide](../wsl-setup).
+You must configure your laptop with an environment suitable for developing programs to run on the Mango Pi. These development tools are unix-based. macOS and Linux natively support an appropriate environment, on Windows you will enable WSL (Windows Subsystem for Linux) and work in an Ubuntu instance running on top of Windows OS. If you're running Windows, make sure you've already done that with the [WSL setup guide](../wsl-setup).
 
 <A name="installchecklist"></A>
 The installation steps are:
@@ -28,7 +28,7 @@ After completing the installation instructions, use these final check steps belo
 {% include checkstep.html content="confirm cross-compile debug with simulator" %}
 ```console?prompt=(gdb),$
 $ riscv64-unknown-elf-gdb
-GNU gdb (GDB) 13.2
+GNU gdb (GDB) 18.1
 ... blah blah blah ...
 (gdb) target sim
 Connected to the simulator.

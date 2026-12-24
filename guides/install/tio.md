@@ -16,7 +16,7 @@ Use your package manager to install `tio`
     ```
 - On __WSL/Ubuntu__:
     ```console
-    $ sudo apt install tio
+    $ sudo apt install -y tio
     ```
 
 ## Documentation on tio

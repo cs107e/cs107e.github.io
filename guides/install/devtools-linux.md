@@ -10,7 +10,7 @@ $().ready(function() {
 });
 </script>
 
-Below are basic instructions for installing the dev tools on ubuntu. These are written for __ubuntu 24__ and we have done only limited testing. The instructions may not be compatible with a different version or alternate distro.
+Below are basic instructions for installing the dev tools on ubuntu. These are written for __ubuntu 26.04__ on an x86-64 PC and we have done only limited testing. The instructions may not be compatible with a different version or alternate distro.
 
 Before starting, confirm your version.
 
@@ -19,35 +19,36 @@ Before starting, confirm your version.
 $ lsb_release -a
 No LSB modules are available.
 Distributor ID: Ubuntu
-Description:    Ubuntu 24.04 LTS
-Release:        24.04
-Codename:       noble
+Description:    Ubuntu 26.04.1 LTS
+Release:        26.04
+Codename:       resolute
 ```
 
-## Install riscv-unknown-elf toolchain and prerequisites
+## Install riscv toolchain and prerequisites
 
 1. Install prerequisites and base toolchain.
-```console
-$ sudo apt install build-essential gcc-riscv64-unknown-elf
-```
+    ```console
+    $ sudo apt update
+    $ sudo apt install -y build-essential gcc-riscv64-unknown-elf libexpat1
+    ```
 
-1. Download archive of our custom debugger build and extract files into place.
-```console
-$ wget https://github.com/cs107e/homebrew-cs107e/raw/master/riscv64-gdb-wsl.tar.xz
-$ sudo tar -xvf riscv64-gdb-wsl.tar.xz -C /usr/local/bin
-$ rm riscv64-gdb-wsl.tar.xz  # remove archive, not needed
-```
+1. Download archive of our custom debugger build and extract files into place. (This prebuilt debugger runs only on x86-64; it will not work on an ARM machine.)
+    ```console
+    $ wget https://github.com/cs107e/homebrew-cs107e/releases/download/wsl-tools/riscv64-gdb-wsl.tar.xz
+    $ sudo tar -xvf riscv64-gdb-wsl.tar.xz -C /usr/local/bin
+    $ rm riscv64-gdb-wsl.tar.xz  # remove archive, not needed
+    ```
 
 {% include checkstep.html content="confirm compiler and debugger with simulator" %}
 ```console
 $ riscv64-unknown-elf-gcc --version
-riscv64-unknown-elf-gcc () 13.2.0
-Copyright (C) 2022 Free Software Foundation, Inc.
+riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
 ```
 
 ```console?prompt=(gdb),$
 $ riscv64-unknown-elf-gdb
-GNU gdb (GDB) 13.2
+GNU gdb (GDB) 18.1
 ... blah blah blah ...
 (gdb) target sim
 Connected to the simulator.
@@ -55,21 +56,23 @@ Connected to the simulator.
 ```
 ## Build and install xfel
 
-You also need xfel (<https://github.com/xboot/xfel>), a tool used to communicate with your Pi (i.e., send code and other nifty tricks).
+You also need xfel (<https://github.com/xboot/xfel>), a tool used to communicate with your Pi.
 
 1. Install prerequisites.
     ```console
-    $ sudo apt install libusb-1.0-0-dev pkg-config
+    $ sudo apt install -y git libusb-1.0-0-dev pkg-config
     ```
 1. Clone sources for xfel.
-    ```console 
-    $ git clone git@github.com:cs107e/xfel.git
+    ```console
+    $ git clone https://github.com/cs107e/xfel.git
     ```
 1. Build and install.
     ```console
     $ cd xfel
     $ sudo make install
     ```
+    This also installs a udev rule that allows xfel to access the Pi over USB without `sudo`. If your Pi was already plugged in, unplug and replug it to apply the rule.
+
 {% include checkstep.html content="confirm xfel" %}
 
 Confirm xfel is properly installed by running the command below.
