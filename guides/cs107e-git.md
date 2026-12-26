@@ -122,6 +122,15 @@ on the `dev` branch, switch to it by selecting from the drop-down menu:
 
 ![Github change to another branch](../images/github-change-branch.png){: .zoom .w-75}
 
+<a name="automatic-backup"></a>
+#### Automatic backup
+As a safety net, each `make` takes a snapshot of your current work and pushes it to GitHub. This happens behind the scenes without affecting your files or `dev` branch. The push runs in the background, so if you are offline the build is not slowed down; the backup catches up the next time you are connected.
+
+The auto backup is not a replacement for your own commits. Only your commits on `dev` and the `assignX-submit` tag count as your submission. The auto backup is also a record of how your work developed; see the [course policies](/policies/#automatic-backup-and-work-history) for how staff use it.
+
+We ask that you leave the backup in place: don't remove it from the Makefile, disable it, or manipulate the history. If it is causing trouble for you, let us know and we'll fix it.
+
+
 ### Assignment tags
 
 When grading your work, we'll run tests on your submission to verify its functionality. You must mark which commit you want us to test by applying a tag.

@@ -29,12 +29,12 @@ Codename:       resolute
 1. Install prerequisites and base toolchain.
     ```console
     $ sudo apt update
-    $ sudo apt install -y build-essential gcc-riscv64-unknown-elf libexpat1
+    $ sudo apt install -y build-essential gcc-riscv64-unknown-elf libexpat1 curl
     ```
 
 1. Download archive of our custom debugger build and extract files into place. (This prebuilt debugger runs only on x86-64; it will not work on an ARM machine.)
     ```console
-    $ wget https://github.com/cs107e/homebrew-cs107e/releases/download/wsl-tools/riscv64-gdb-wsl.tar.xz
+    $ curl -fLO https://github.com/cs107e/homebrew-cs107e/releases/download/wsl-tools/riscv64-gdb-wsl.tar.xz
     $ sudo tar -xvf riscv64-gdb-wsl.tar.xz -C /usr/local/bin
     $ rm riscv64-gdb-wsl.tar.xz  # remove archive, not needed
     ```

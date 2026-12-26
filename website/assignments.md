@@ -50,8 +50,8 @@ for specifics.
 The programming assignments are to be done individually and should represent
 independent, original work. We adhere to the Stanford and CS department Honor
 Code policies, and offer specific examples of its application to CS107E
-coursework in our [course collaboration
-policy](/policies/#collaboration-policy).
+coursework in our [Honor Code
+policy](/policies/#honor-code-policy).
 
 The final project is usually done in teams of 2, and sometimes 3. All team members are expected to contribute equally to the effort.
 

@@ -40,12 +40,12 @@ $ powershell.exe "wsl --list --verbose"
 
 1. Install prerequisites and base toolchain.
     ```console
-    $ sudo apt install -y build-essential gcc-riscv64-unknown-elf libarchive-tools libexpat1
+    $ sudo apt install -y build-essential gcc-riscv64-unknown-elf libarchive-tools libexpat1 curl
     ```
 
 1. Download archive of our custom debugger build and extract files into place.
     ```console
-    $ wget https://github.com/cs107e/homebrew-cs107e/releases/download/wsl-tools/riscv64-gdb-wsl.tar.xz
+    $ curl -fLO https://github.com/cs107e/homebrew-cs107e/releases/download/wsl-tools/riscv64-gdb-wsl.tar.xz
     $ sudo bsdtar -xvf riscv64-gdb-wsl.tar.xz -C /usr/local/bin   # bsdtar, GNU tar doesn't work under WSL1
     $ rm riscv64-gdb-wsl.tar.xz  # remove archive, not needed
     ```
@@ -82,7 +82,7 @@ Next, we need to install xfel (<https://github.com/xboot/xfel>), which is the to
 1. Change to your Windows home folder, download the xfel archive, and unpack it.
     ```console
     $ cd "$WINHOME"
-    $ wget https://github.com/cs107e/homebrew-cs107e/releases/download/wsl-tools/xfelWin32.tar.gz
+    $ curl -fLO https://github.com/cs107e/homebrew-cs107e/releases/download/wsl-tools/xfelWin32.tar.gz
     $ tar.exe -xvf xfelWin32.tar.gz     # use Windows tar to unpack
     $ rm xfelWin32.tar.gz               # done with archive, remove
     ```

@@ -66,35 +66,21 @@ The course moves at a steady clip and the weekly assignments build on one other.
 - The final project must be submitted on time without exception.
 
 
-## Collaboration Policy
-
-*Adapted from CS107 policy by Julie Zelenski, some wording borrowed from a
-collaboration policy distributed by Brown CS.*
+## Honor Code Policy
 
 Programming is a skill that can only be learned by doing. The assignments will require significant
 dedication from you, but we hope the time you spend will be fun, challenging, illuminating, and rewarding. 
 Your pride upon finishing is a fantastic high and
-your efforts earn you powerful skills and deep understanding. Don't cheat
-yourself out of this incredible learning opportunity! Borrowing someone else's
-design, building on another's code, being lead by another person, and other
-such "shortcuts" jeopardize the chance to develop your own mastery and
-compromise your integrity.
+your efforts earn you powerful skills and deep understanding. In contrast, taking shortcuts by relying on another
+person or an AI tool to complete your work will compromise your learning; such actions are disallowed.
 
-All of you should be familiar with the principles of the [Stanford Honor
-Code](https://communitystandards.stanford.edu/student-conduct-process/honor-code-and-fundamental-standard#honor-code). The [CS
-106 policy](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1222/honor_code)
-further explains how it applies in programming courses. Students are to uphold their
+Under the [Stanford Honor Code](https://communitystandards.stanford.edu/policies-guidance/honor-code), students are to uphold their
 obligations to do honorable work and encourage others to do the same. On our
 part, we will treat students with trust and respect.
 
 <style>
     li .text-success:before {
         content: var(--icon-thumbsup);
-        font-family: "icomoon";
-        margin-right: 4px;
-    }
-    li .text-warning:before {
-        content: var(--icon-warning);
         font-family: "icomoon";
         margin-right: 4px;
     }
@@ -107,52 +93,24 @@ part, we will treat students with trust and respect.
 
 ### Assistance that is allowed
 
-These things are encouraged and allowed for all students, no citation needed:
-
-- __Peer discussion about course topics, tools, techniques__{: .text-success }
-
-    Please do discuss any content from lectures, lab, readings, ask and answer each other's questions, exchange tips for effective use of tools, and share useful resources. Talking things through with your peers can boost everyone's learning!
+These things are encouraged and allowed for all students:
 
 - __Use of our course materials__{: .text-success }
 
     Our materials (lectures, labs, website, etc) have many handy code examples.  Please use and build on these examples!
 
+- __Peer discussion about course topics, tools, strategies__{: .text-success }
+
+    You are welcome to discuss any content from lectures, lab, readings, ask and answer each other's questions, exchange tips for effective use of tools, and share useful resources. Jointly brainstorming general strategies for debugging and testing is also great, as long as no actual code is exchanged. Talking things through with your peers can boost everyone's learning!
+
 - __Discussion with staff__{: .text-success }
 
-    If you need help specific to your code/debugging, please come to office hours or make a private post on the forum They are deeply knowledgeable of the course material and know how to guide without overly leading you.
+    If you need advice specific to your code or could use another pair of eyes when chasing a tough bug, please come to office hours or make a private post on the forum. We are here to help! The staff is deeply knowledgeable of the course material and knows how to guide without overly leading.
 
-- __Use of external resources/AI tools for background information__{: .text-success }
+- __Use of external resources for general information__{: .text-success }
 
-    You may use external resources (web sites, blogs, forums, etc.) and conversations with AI tools to further your understanding of course topics, languages, and tools.
+    You may use external resources (web search, blogs, forums, AI tools, etc.) to further your understanding of course topics, languages, and tools, and to ask questions that aren't specific to your code.
 
-
-### Assistance that must be cited
-
-Discussion specific to the particulars of an
-assignment should be cited. The particulars include the program's design, data structures, choice of algorithms,
-implementation strategies, testing, and debugging. Some examples:
-
-- __Discussing your assignment design__{: .text-warning }
-
-    Design is a crucial part of the development process, and we expect you to create a design on your own. Two students who have already each completed their own design could compare and contrast approaches at a high level. Both should cite this discussion.
-
-- __Helping another student to debug__{: .text-warning }
-
-    A student might describe symptoms to a peer who responds with suggestions (e.g. "it sounds like you might have forgotten to terminate the string" or  "have you tried running under the gdb simulator?"). If you receive debugging help that was essential to your progress, please cite it.
-
-- __Sharing test strategies or cases__{: .text-warning }
-
-    If you discuss strategies for testing or jointly brainstorm test inputs (e.g. "be sure to test on oddball cases like `free(NULL)`"), please cite.
-
-Having an assignment-specific discussion with an AI tool and receiving help that influences your submitted work should be cited in the same manner as a conversation with a peer.
-
-
-__How to make a proper citation__
-
-A citation should be specific, complete, and truthful. Clearly identify the source of the help/discussion (person's
-name, book title, URL), describe the nature and extent of the
-assistance, and indicate how it influenced
-your submission. Put your citations either in a `README.md` or as comments in your code, either at the top of the file or next to the function/line for which you received help.
 
 ### Assistance that is NOT allowed
 
@@ -161,23 +119,21 @@ should never be intimate with another's code nor allow others to
 be intimate with yours. Here are some specific examples of unpermitted
 aid:
 
-- __Copying/adapting code of others__{: .text-danger }
+- __Taking code from others__{: .text-danger }
 
     You must not submit work for grading that is whole or in part copied or
 derived from the work of others. This prohibition applies no matter where the code came from and who authored it (peers, found online, AI-generated).
 
 - __Reviewing solution code that is not your own__{: .text-danger }
 
-    You should not be searching online for assignment solution code. Should you accidentally stumble upon it, the correct response to about-face. You should not request solution code from external sources (e.g. StackOverflow) nor prompt an AI to generate solution code. You should not have another person walk you through
-    their approach nor should you have solution code as a reference to look at if you get stuck.
+    It is disallowed to have another student walk you through their solution code or use solution code written by others as a reference. You should not be in possession of solution code that is not your own.
 
 
 - __Sharing your code__{: .text-danger }
 
-    You must not share your code with other students nor send to an AI tool for its review. After completing the course, you are expected to take reasonable security precautions
-to maintain your work privately.
+    You must not share your code with other students nor send your code to an AI tool for its review or corrections.
 
-
+<a name="ai-policy"></a>
 ### Assistance from generative AI and LLMs
 
 - __OK to use AI in role of "ethical tutor"__{: .text-success }
@@ -188,5 +144,17 @@ to maintain your work privately.
 
     Here is the bright line to not cross: __code doesn't go back or forth__. Your assignment code/work is never sent __to the AI__ and you never take code __from the AI__ into your assignment. All of the code/work you submit for grading should be written, tested, debugged, and documented by you alone.
 
-We know this course is challenging and requires a lot from you. The effort you put in will be rewarded with a deep understanding of the system from top to bottom. Building a system that is wholly your creation is an accomplishment of which you will be crazy proud!  It will take sustained effort through both the highs and lows. If facing one of those lows ever has you tempted to take an unethical shortcut, take a beat and reconsider before making a choice you might regret. __Please please please reach out to us__. We are here to support you and want to help. Together we can map out a strategy to get you through this challenge without you having to compromise your integrity and leads to a positive outcome you can be proud of.
+### Automatic backup and work history
+
+Every time you run `make`, the course Makefile saves a snapshot of your progress to your GitHub remote. This happens in the background and doesn't change your files or your own commits.
+
+The backup has two purposes:
+
+- __A safety net for you.__ If your laptop dies or you clobber a file, your recent work is safe on GitHub. Just ask us and we'll help you recover it.
+- __A record of how your work developed.__ We may review the backup history as part of grading and to better understand your development process. If we have concerns about where your code came from, we'll follow up with you. Nothing is concluded from the history alone.
+
+We ask that you leave the backup in place: don't remove it from the Makefile, disable it, or manipulate the history. If it is causing trouble for you, let us know and we'll fix it.
+
+### You can do it, we can help!
+We know this course is challenging and requires a lot from you. The effort you put in will be rewarded with a deep understanding of the system from top to bottom. Building a system that is wholly your creation is an accomplishment of which you will be crazy proud!  It will take sustained effort through both the highs and lows. If facing one of those lows has you tempted to take a shortcut, take a beat and reconsider before making a choice you might regret. __Please please please reach out to us__. We are here to support you and want to help. Together we can map out a strategy to get you through this challenge without you having to compromise your integrity, one that leads to a positive outcome you can be proud of.
 
